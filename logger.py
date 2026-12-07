@@ -25,7 +25,7 @@ def setup_logger(log_dir="logs"):
         os.path.join(log_dir, "doc_qa_{time:YYYY-MM-DD}.log"),
         rotation="00:00",  # 每天轮换
         retention="30 days",  # 保留30天
-        format="{time:YYYY-MM-DD HH:mm:ss} | {level: < 8} | {name}:{function}:{line} - {message}",
+        format="{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
         level="DEBUG"
     )
     return logger

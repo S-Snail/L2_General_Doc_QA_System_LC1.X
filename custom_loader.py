@@ -1,6 +1,6 @@
 from typing import Iterator
 
-import logger
+from loguru import logger
 from langchain_community.document_loaders import CSVLoader, TextLoader, UnstructuredWordDocumentLoader, PyPDFLoader, \
     UnstructuredMarkdownLoader
 from langchain_core.document_loaders import BaseLoader
@@ -29,7 +29,7 @@ class MyCustomLoader(BaseLoader):
         logger.info(f"本文档[{file_path}]需要使用文档加载器：{loader_class}")
         self.loader: BaseLoader = loader_class(file_path, **params)
         self.text_splitter = RecursiveCharacterTextSplitter(
-            seperators=["\n\n", "\n", " ", ""],
+            separators=["\n\n", "\n", " ", ""],
             chunk_size=500,
             chunk_overlap=200,
             length_function=len

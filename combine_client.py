@@ -38,7 +38,7 @@ qa_prompt = ChatPromptTemplate.from_messages(
 
 normal_prompt = ChatPromptTemplate.from_messages(
     [
-        ("system", qa_prompt),
+        ("system", "你是一个帮助人们解答各种问题的助手。"),
         ("placeholder", "{chat_history}"),
         ("user", "{input}")
     ]

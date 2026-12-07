@@ -69,7 +69,7 @@ class MyKnowledge:
             logger.info(f"知识库名称：{collection_name}")
             logger.info(f"self.__retrievers:{self.__retrievers}")
 
-            if collections in self.__retrievers:
+            if collection_name in self.__retrievers:
                 continue
 
             # 创建对应加载器
@@ -127,6 +127,7 @@ def create_indexes(collection_name: str, loader: BaseLoader, embedding_function:
         persist_directory=os.path.join('./chroma', collection_name))
 
     # 初始化记录管理器：管理与文档相关的元数据和检索信息，并将这些数据存储在一个SQL数据库中
+    os.makedirs("db", exist_ok=True)
     record_manager = SQLRecordManager(
         f"chromadb/{collection_name}", db_url="sqlite:///db/record_manager_cache.db"
     )

@@ -16,8 +16,11 @@ setup_logger()
 
 # 定义submit函数,用于处理用户提交查询后处理页面展示信息
 def submit_show(query, chat_history):
-    # 如果查询字符串为空，返回空字符串和当前的聊天记录
-    chat_history.append(query)
+    # 如果查询为空字符串，返回空字符串和当前的聊天记录
+    if query == '':
+        return '', chat_history
+    # 如果查询不为空，将查询添加到聊天记录中，并返回更新后的聊天记录
+    chat_history.append([query, None])
     return '', chat_history
 
 

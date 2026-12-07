@@ -1,18 +1,19 @@
 import inspect
 import os
+import dashscope
 
 from langchain_community.document_compressors import DashScopeRerank
 from langchain_community.embeddings import DashScopeEmbeddings
 from langchain_openai import ChatOpenAI
 
 ALI_TONGYI_API_KEY_OS_VAR_NAME = "DASHSCOPE_API_KEY"
-ALI_TONGYI_URL = "https://dashscope/aliyuncs.com/compatible-model/v1"
+ALI_TONGYI_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
 ALI_TONGYI_MAX_MODEL = "qwen-max"
 ALI_TONGYI_DEEPSEEK_R1 = "deepseek-r1"
 ALI_TONGYI_DEEPSEEK_V3 = "deepseek-v3"
 ALI_TONGYI_REASONER_MODEL = "qvq-max-latest"
 ALI_TONGYI_EMBEDDING_MODEL = "text-embedding-v3"
-ALI_TONGYI_RERANK_MODEL = "gte_rerank_v2"
+ALI_TONGYI_RERANK_MODEL = "gte-rerank-v2"
 
 
 def get_lc_model_client(
@@ -59,15 +60,10 @@ def get_ali_embeddings():
         model=ALI_TONGYI_EMBEDDING_MODEL,
         dashscope_api_key=os.getenv(ALI_TONGYI_API_KEY_OS_VAR_NAME))
 
-
 def get_ali_rerank(top_n=10):
-    """
-    通过Langchain获得一个阿里重排序模型的实例
-    :param top_n:
-    :return: 阿里通义千问嵌入模型的实例
-    """
     return DashScopeRerank(
+        client=dashscope.TextReRank,
         model=ALI_TONGYI_RERANK_MODEL,
         dashscope_api_key=os.getenv(ALI_TONGYI_API_KEY_OS_VAR_NAME),
-        top_n=top_n
+        top_n=top_n,
     )
